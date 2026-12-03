@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adsorio | Automatizaciones con Make, Zapier y n8n</title>
+<meta name="description" content="Automatizamos las tareas repetidas de tu negocio con Make, Zapier y n8n: leads de anuncios, WhatsApp, CRM, e-commerce, facturación y asistentes con IA. Elegí del catálogo y recibí precio cerrado.">
+<meta property="og:title" content="Adsorio | Automatizaciones con Make, Zapier y n8n">
+<meta property="og:description" content="Elegí las automatizaciones que necesitás y recibí precio cerrado antes de empezar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a5cff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a5cff'/%3E%3Cpath d='M8 22h6l4-12h6' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='22' r='3' fill='white'/%3E%3Ccircle cx='24' cy='10' r='3' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="Adsorio, inicio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--blue)"/><path d="M8 22h6l4-12h6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="22" r="3" fill="#fff"/><circle cx="24" cy="10" r="3" fill="#fff"/></svg>
+    <span>adsorio</span>
+  </a>
+  <nav class="scroll" aria-label="Secciones">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#sistemas">Sistemas</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#precios">Precios</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="btn btn-ink btn-sm" href="#contacto">Hablemos</a>
+</header>
+
+<main id="inicio">
+
+<section class="band hero">
+  <div class="hero-head">
+    <h1>Automatizamos las tareas repetidas de tu negocio</h1>
+    <div class="hero-side">
+      <p class="lead">Conectamos tus anuncios, WhatsApp, CRM, tienda online y planillas con Make, Zapier y n8n, y sumamos inteligencia artificial donde ahorra trabajo de verdad. Elegís las automatizaciones del catálogo y te damos precio cerrado antes de empezar.</p>
+      <div class="ctas">
+        <a class="btn btn-blue" href="#catalogo">Ver el catálogo</a>
+        <a class="btn btn-line" href="#contacto">Contanos tu caso</a>
+      </div>
+    </div>
+  </div>
+
+  <figure class="flow-wrap">
+    <figcaption>Ejemplo real de flujo: un lead de Instagram, atendido en 6 segundos</figcaption>
+    <ol class="flow" aria-label="Pasos del flujo de ejemplo">
+      <li class="st" style="--c:var(--red)"><span class="dot"></span><span class="when">+0 s</span><b>Entra un lead</b><span>Completa el formulario de un anuncio en Instagram o Facebook.</span><em>Meta Ads</em></li>
+      <li class="st" style="--c:var(--blue)"><span class="dot"></span><span class="when">+2 s</span><b>La IA lo califica</b><span>Lee presupuesto, zona y urgencia, y lo marca caliente, tibio o frío.</span><em>OpenAI o Claude</em></li>
+      <li class="st" style="--c:var(--amber)"><span class="dot"></span><span class="when">+3 s</span><b>Se guarda en tu CRM</b><span>Con el anuncio y la campaña de origen, sin cargar nada a mano.</span><em>HubSpot o Sheets</em></li>
+      <li class="st" style="--c:var(--green)"><span class="dot"></span><span class="when">+6 s</span><b>Avisa al vendedor</b><span>Le llega un WhatsApp con el resumen y el botón para escribirle.</span><em>WhatsApp</em></li>
+      <li class="st end" style="--c:var(--ink)"><span class="dot"></span><span class="when">+24 h</span><b>Seguimiento solo</b><span>Si nadie respondió, manda un recordatorio al lead y al equipo.</span><em>n8n</em></li>
+      <li class="tok" aria-hidden="true"></li>
+    </ol>
+  </figure>
+
+  <ul class="apps" aria-label="Apps que conectamos">
+    <li>Meta Ads</li><li>Google Ads</li><li>WhatsApp Business</li><li>Instagram</li><li>HubSpot</li><li>Pipedrive</li><li>Google Sheets</li><li>Gmail</li><li>Notion</li><li>Tiendanube</li><li>Shopify</li><li>WooCommerce</li><li>Mercado Pago</li><li>Stripe</li><li>Calendly</li><li>Slack</li><li>OpenAI</li><li>Claude</li>
+  </ul>
+</section>
+
+<section class="band tint" id="catalogo">
+  <div class="sec-head">
+    <h2>Catálogo de automatizaciones</h2>
+    <p>Elegí las que necesitás y armá tu propio sistema. Cada una muestra el precio de implementación desde, el plazo y con qué herramientas la armamos.</p>
+  </div>
+  <div class="controls">
+    <div class="filters scroll" id="filters" role="group" aria-label="Filtrar por área"></div>
+    <label class="search" for="q"><span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar: WhatsApp, factura, stock…" autocomplete="off"></label>
+  </div>
+  <div class="grid" id="catalog"></div>
+  <p class="empty" id="empty" hidden>No hay automatizaciones con ese filtro. <a href="#contacto">Contanos qué querés automatizar</a> y la armamos a medida.</p>
+</section>
+
+<section class="band blue" id="sistemas">
+  <div class="sec-head">
+    <h2>Sistemas listos para arrancar</h2>
+    <p>Combinaciones de automatizaciones que funcionan juntas, con 15% menos que comprarlas por separado.</p>
+  </div>
+  <div class="systems" id="systems"></div>
+</section>
+
+<section class="band" id="herramientas">
+  <div class="sec-head">
+    <h2>Make, Zapier o n8n: usamos la que te conviene</h2>
+    <p>No vendemos una herramienta. Elegimos según cuántas tareas por mes vas a correr, quién lo va a mantener y qué datos toca.</p>
+  </div>
+  <div class="tools">
+    <article class="tool">
+      <h3>Make</h3>
+      <p class="fit">Conviene para flujos con muchos pasos, condiciones y varias apps a la vez.</p>
+      <ul>
+        <li>Editor visual: ves el recorrido de cada dato.</li>
+        <li>Buen precio por volumen de operaciones.</li>
+        <li>Tiene plan gratuito para empezar.</li>
+      </ul>
+    </article>
+    <article class="tool">
+      <h3>Zapier</h3>
+      <p class="fit">Conviene para flujos simples que tu equipo quiera tocar sin ayuda.</p>
+      <ul>
+        <li>La más fácil de entender y mantener.</li>
+        <li>Se conecta con miles de apps.</li>
+        <li>Se encarece con mucho volumen.</li>
+      </ul>
+    </article>
+    <article class="tool">
+      <h3>n8n</h3>
+      <p class="fit">Conviene para mucho volumen, datos sensibles y agentes de IA.</p>
+      <ul>
+        <li>Se instala en tu propio servidor: no pagás por ejecución.</li>
+        <li>Los datos no pasan por terceros.</li>
+        <li>Necesita servidor: lo instalamos y lo cuidamos.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="proceso">
+  <div class="sec-head">
+    <h2>Cómo trabajamos</h2>
+    <p>Sabés el precio y el plazo antes de pagar, y todo queda en cuentas a tu nombre.</p>
+  </div>
+  <ol class="flow flow-4">
+    <li class="st" style="--c:var(--red)"><span class="dot"></span><span class="when">Día 1</span><b>Diagnóstico de 20 minutos</b><span>Nos mostrás cómo trabajás hoy y qué tareas se repiten. Sin costo.</span></li>
+    <li class="st" style="--c:var(--blue)"><span class="dot"></span><span class="when">Día 2</span><b>Diagrama y precio cerrado</b><span>Te mandamos el flujo dibujado, qué herramientas usa, cuánto cuesta y en cuántos días está.</span></li>
+    <li class="st" style="--c:var(--amber)"><span class="dot"></span><span class="when">Días 3 a 10</span><b>Armado y pruebas</b><span>Lo construimos en tus cuentas y lo probamos con datos reales antes de activarlo.</span></li>
+    <li class="st end" style="--c:var(--green)"><span class="dot"></span><span class="when">Entrega</span><b>Guía y 30 días de soporte</b><span>Te dejamos una guía escrita de cómo funciona y ajustamos lo que haga falta durante un mes.</span></li>
+  </ol>
+</section>
+
+<section class="band" id="precios">
+  <div class="sec-head">
+    <h2>Precios claros</h2>
+    <p>Pagás la implementación una sola vez. El mantenimiento mensual es opcional.</p>
+  </div>
+  <div class="prices">
+    <article class="price">
+      <h3>Implementación</h3>
+      <p class="amount"><span>desde</span> US$90</p>
+      <p class="per">pago único por automatización</p>
+      <ul>
+        <li>Precio cerrado según el catálogo o tu caso.</li>
+        <li>50% al empezar y 50% al entregar.</li>
+        <li>Guía escrita de uso.</li>
+        <li>30 días de soporte incluidos.</li>
+      </ul>
+      <a class="btn btn-line" href="#catalogo">Elegir automatizaciones</a>
+    </article>
+    <article class="price featured">
+      <h3>Mantenimiento</h3>
+      <p class="amount">US$49</p>
+      <p class="per">por mes, hasta 5 automatizaciones</p>
+      <ul>
+        <li>Monitoreo de errores todos los días.</li>
+        <li>Arreglos cuando una app cambia algo.</li>
+        <li>Respuesta en 24 horas hábiles.</li>
+        <li>Sin permanencia: se cancela cuando quieras.</li>
+      </ul>
+      <a class="btn btn-blue" href="#contacto">Quiero mantenimiento</a>
+    </article>
+    <article class="price">
+      <h3>Mantenimiento y mejoras</h3>
+      <p class="amount">US$129</p>
+      <p class="per">por mes, sin límite de automatizaciones</p>
+      <ul>
+        <li>Todo lo del plan Mantenimiento.</li>
+        <li>Hasta 4 horas por mes de cambios y automatizaciones nuevas.</li>
+        <li>Reunión mensual para ver qué más automatizar.</li>
+      </ul>
+      <a class="btn btn-line" href="#contacto">Consultar</a>
+    </article>
+  </div>
+  <p class="note">Las licencias de Make, Zapier, n8n y de los modelos de IA las pagás vos, directo y a tu nombre. Te ayudamos a elegir el plan más barato que alcance; muchas veces se arranca con el gratuito.</p>
+</section>
+
+<section class="band" id="preguntas">
+  <div class="faq-wrap">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Necesito saber programar?</summary><p>No. Nosotros armamos todo y te dejamos una guía escrita para entender qué hace cada automatización y cómo pausarla si lo necesitás.</p></details>
+      <details><summary>¿Cuánto tarda?</summary><p>Una automatización simple, de 2 a 5 días hábiles. Un sistema completo, de 1 a 3 semanas. El plazo exacto va en el presupuesto.</p></details>
+      <details><summary>¿Quién paga las herramientas?</summary><p>Vos, directo a cada herramienta y a tu nombre. Así las cuentas son tuyas aunque dejes de trabajar con nosotros.</p></details>
+      <details><summary>¿Qué pasa si algo deja de funcionar?</summary><p>Durante los primeros 30 días lo arreglamos sin costo. Después, con el plan de mantenimiento lo detectamos antes que vos; sin plan, lo cotizamos por hora.</p></details>
+      <details><summary>¿Usan inteligencia artificial?</summary><p>Sí, para leer, clasificar, responder y resumir mensajes, emails y documentos. Donde hay plata o reclamos de por medio, la IA prepara y una persona aprueba. No hacemos videos ni imágenes con IA.</p></details>
+      <details><summary>¿Funciona con el sistema que ya uso?</summary><p>Si tu CRM, tienda o sistema tiene integración con Make, Zapier o n8n, o una API, casi seguro que sí. Si no se puede, te lo decimos en el diagnóstico antes de cobrarte nada.</p></details>
+      <details><summary>¿Mis datos están seguros?</summary><p>Trabajamos dentro de tus cuentas, con accesos que podés revocar cuando quieras, y no guardamos copias de tus bases de clientes. Para datos sensibles recomendamos n8n en tu propio servidor.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="contacto">
+  <div class="contact">
+    <div class="contact-text">
+      <h2>Contanos qué querés automatizar</h2>
+      <p>Completá el formulario y se abre WhatsApp con tu mensaje listo para enviar. Te respondemos con el diagnóstico y un precio cerrado.</p>
+      <div class="picked" id="picked"></div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label for="f-name">Nombre</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required>
+      <label for="f-biz">Negocio y rubro</label>
+      <input id="f-biz" name="biz" type="text" autocomplete="organization" placeholder="Ej.: tienda de ropa online">
+      <label for="f-tools">Qué herramientas usás hoy</label>
+      <input id="f-tools" name="tools" type="text" placeholder="Ej.: Tiendanube, WhatsApp, Google Sheets">
+      <label for="f-task">Qué tarea querés sacarte de encima</label>
+      <textarea id="f-task" name="task" rows="4" placeholder="Ej.: cargo a mano los pedidos en una planilla y le aviso al que hace los envíos"></textarea>
+      <button class="btn btn-blue" type="submit">Enviar por WhatsApp</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="band foot">
+  <div class="foot-in">
+    <div>
+      <a class="logo" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--blue)"/><path d="M8 22h6l4-12h6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="22" r="3" fill="#fff"/><circle cx="24" cy="10" r="3" fill="#fff"/></svg><span>adsorio</span></a>
+      <p>Automatizaciones con Make, Zapier y n8n para negocios que quieren dejar de hacer a mano lo que una máquina hace mejor.</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#precios">Precios</a>
+      <a href="#contacto">Contacto</a>
+      <a href="privacidad.html">Privacidad</a>
+    </nav>
+  </div>
+  <p class="copy">© 2026 Adsorio. Make, Zapier y n8n son marcas de sus respectivos dueños.</p>
+</footer>
+
+<div class="cart" id="cart" hidden>
+  <p><b id="cart-n">0</b> <span id="cart-label">automatizaciones</span> <span class="cart-sum">desde <b id="cart-sum">US$0</b></span></p>
+  <button class="link" type="button" id="cart-clear">Vaciar</button>
+  <a class="btn btn-blue btn-sm" href="#contacto">Pedir presupuesto</a>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
