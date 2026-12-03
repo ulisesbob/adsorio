@@ -4,7 +4,7 @@
     { "source": "/work", "destination": "/#catalogo", "permanent": true },
     { "source": "/services", "destination": "/#catalogo", "permanent": true },
     { "source": "/supercomputer", "destination": "/#herramientas", "permanent": true },
-    { "source": "/pricing", "destination": "/#precios", "permanent": true },
+    { "source": "/pricing", "destination": "/#catalogo", "permanent": true },
     { "source": "/contact", "destination": "/#contacto", "permanent": true },
     { "source": "/contratar", "destination": "/#contacto", "permanent": true },
     { "source": "/brief", "destination": "/#contacto", "permanent": true },

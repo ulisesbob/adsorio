@@ -854,26 +854,24 @@ a.card{display:block;color:inherit}
 .auto-tools .pill{padding:.25rem .7rem;font-size:.76rem}
 .auto-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;
   margin-top:auto;padding-top:1rem;border-top:1px solid var(--line)}
-.auto-cost b{display:block;font-family:var(--font-display);font-size:1.35rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.auto-cost b{display:block;font-family:var(--font-display);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .auto-cost span{font-size:.8rem;color:var(--muted);white-space:nowrap}
 .auto-foot .btn{flex:none;white-space:nowrap}
 .catalog-empty{padding:2rem 0;color:var(--muted)}
 .catalog-empty a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 
 /* Sistemas: reusan .plan; acá sólo lo propio */
-.plan .price s{color:var(--dim);font-size:.95rem}
+.plan .price b.quote{font-size:1.9rem}
 .plan .btn{margin-top:auto}
 .plan.is-on{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
 
 /* Herramientas */
-.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
 .tools-grid .card h3{font-size:1.6rem}
 .tools-grid .fit{color:var(--text);font-weight:500;margin:.2rem 0 1rem;font-size:1rem}
 .tools-grid ul li{display:flex;gap:.6rem;padding:.3rem 0;color:var(--muted);font-size:.95rem}
 .tools-grid ul li::before{content:"✓";color:rgb(var(--brand));flex:none}
 
-/* Nota debajo de los precios */
-.price-note{max-width:78ch;margin:1.6rem auto 0;text-align:center;color:var(--muted);font-size:.92rem}
 
 /* Contacto: la selección del visitante */
 .picked{margin:.6rem 0 0}

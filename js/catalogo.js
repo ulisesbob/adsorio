@@ -1,7 +1,7 @@
 /* ============================================================
    Adsorio — catálogo de automatizaciones.
    Acá están los datos que más se editan: el número de WhatsApp,
-   las automatizaciones (con precio y plazo) y los sistemas.
+   las automatizaciones (con su plazo) y los sistemas.
    Cada texto va en español (es) y en inglés (en).
    ============================================================ */
 (function () {
@@ -10,8 +10,6 @@
   /* ---------- CONFIGURACIÓN ---------- */
   // WhatsApp con código de país, sin "+" ni espacios.
   var WHATSAPP = '5493764125621';
-  // Descuento de los sistemas contra comprar cada automatización suelta.
-  var DESCUENTO_SISTEMAS = 0.15;
 
   /* ---------- ÁREAS ---------- */
   var AREAS = {
@@ -23,77 +21,76 @@
   };
 
   /* ---------- CATÁLOGO ----------
-     p = precio de implementación desde, en USD (pago único)
-     d = plazo en días hábiles                                     */
+     d = plazo en días hábiles. Sin precios: todo se cotiza.      */
   var ITEMS = [
-    { id: 'meta-leads', a: 'anuncios', p: 120, d: 3, tools: ['Make', 'Zapier', 'n8n'],
+    { id: 'meta-leads', a: 'anuncios', d: 3, tools: ['Make', 'n8n'],
       es: ['Leads de Meta Ads directo a tu CRM', 'Cada formulario de Facebook o Instagram llega en segundos a tu CRM o planilla y le avisa al vendedor por WhatsApp, con el anuncio y la campaña de origen.'],
       en: ['Meta Ads leads straight into your CRM', 'Every Facebook or Instagram lead form lands in your CRM or sheet within seconds and pings the sales rep on WhatsApp, with the source ad and campaign.'] },
-    { id: 'ads-report', a: 'anuncios', p: 150, d: 4, tools: ['Make', 'n8n'],
+    { id: 'ads-report', a: 'anuncios', d: 4, tools: ['Make', 'n8n'],
       es: ['Reporte diario de anuncios', 'Gasto, resultados, costo por resultado y ROAS de Meta Ads y Google Ads en una planilla que se actualiza sola, con un resumen cada mañana.'],
       en: ['Daily ads report', 'Spend, results, cost per result and ROAS from Meta Ads and Google Ads in a sheet that updates itself, with a summary every morning.'] },
-    { id: 'ads-alerts', a: 'anuncios', p: 120, d: 3, tools: ['Make', 'n8n'],
+    { id: 'ads-alerts', a: 'anuncios', d: 3, tools: ['Make', 'n8n'],
       es: ['Alertas de campañas', 'Te avisa cuando un anuncio gasta sin convertir, cuando el costo por resultado pasa tu límite o cuando Meta rechaza un anuncio.'],
       en: ['Campaign alerts', 'Get notified when an ad spends without converting, when cost per result goes over your limit or when Meta rejects an ad.'] },
-    { id: 'audiences', a: 'anuncios', p: 140, d: 3, tools: ['Make', 'Zapier'],
+    { id: 'audiences', a: 'anuncios', d: 3, tools: ['Make', 'n8n'],
       es: ['Audiencias que se actualizan solas', 'Tus clientes y leads se suben a públicos personalizados de Meta y Google para excluir a los que ya compraron o crear públicos similares.'],
       en: ['Self-updating audiences', 'Your customers and leads sync to Meta and Google custom audiences, so you can exclude buyers or build lookalikes.'] },
-    { id: 'capi', a: 'anuncios', p: 180, d: 5, tools: ['Make', 'n8n'],
+    { id: 'capi', a: 'anuncios', d: 5, tools: ['Make', 'n8n'],
       es: ['Ventas cerradas de vuelta a Meta', 'Las ventas que cerrás por WhatsApp, teléfono o en el local se envían a la API de Conversiones para que las campañas optimicen por ventas reales.'],
       en: ['Closed sales sent back to Meta', 'Sales you close on WhatsApp, by phone or in store are sent to the Conversions API so campaigns optimise for real sales.'] },
 
-    { id: 'followup', a: 'ventas', p: 110, d: 3, tools: ['Make', 'Zapier', 'n8n'],
+    { id: 'followup', a: 'ventas', d: 3, tools: ['Make', 'n8n'],
       es: ['Seguimiento de leads sin respuesta', 'Si un lead no contestó en 24 horas le llega un recordatorio y el vendedor recibe un aviso. Nadie queda olvidado en el CRM.'],
       en: ['Follow-up for silent leads', 'If a lead hasn’t replied in 24 hours they get a reminder and the rep gets an alert. Nobody gets forgotten in the CRM.'] },
-    { id: 'booking', a: 'ventas', p: 100, d: 2, tools: ['Zapier', 'Make'],
+    { id: 'booking', a: 'ventas', d: 2, tools: ['Make', 'n8n'],
       es: ['Agenda de reuniones conectada', 'Cuando alguien reserva en Calendly o Cal.com se crea el contacto en el CRM, se manda la confirmación y un recordatorio por WhatsApp.'],
       en: ['Connected meeting booking', 'When someone books on Calendly or Cal.com, the contact is created in your CRM and gets a confirmation and a WhatsApp reminder.'] },
-    { id: 'quotes', a: 'ventas', p: 160, d: 5, tools: ['Make', 'n8n'],
+    { id: 'quotes', a: 'ventas', d: 5, tools: ['Make', 'n8n'],
       es: ['Presupuestos en PDF automáticos', 'Al mover una oportunidad de etapa se genera el presupuesto en PDF con tus datos, se envía al cliente y queda registrado.'],
       en: ['Automatic PDF quotes', 'Moving a deal to the next stage generates a branded PDF quote, sends it to the client and logs it.'] },
-    { id: 'crm-sync', a: 'ventas', p: 130, d: 4, tools: ['Zapier', 'Make'],
+    { id: 'crm-sync', a: 'ventas', d: 4, tools: ['Make', 'n8n'],
       es: ['CRM, planillas y email sincronizados', 'Los datos de cada cliente quedan iguales entre HubSpot, Pipedrive, Google Sheets y tu herramienta de email, sin copiar y pegar.'],
       en: ['CRM, sheets and email in sync', 'Customer data stays the same across HubSpot, Pipedrive, Google Sheets and your email tool, with no copy and paste.'] },
 
-    { id: 'wa-bot', a: 'ia', p: 350, d: 7, tools: ['n8n', 'Make'],
+    { id: 'wa-bot', a: 'ia', d: 7, tools: ['n8n', 'Make'],
       es: ['Asistente de WhatsApp con IA', 'Responde las preguntas frecuentes con tu información (precios, horarios, envíos, stock), toma los datos del cliente y deriva a una persona cuando hace falta.'],
       en: ['AI WhatsApp assistant', 'Answers common questions with your own information (prices, hours, shipping, stock), collects customer details and hands over to a person when needed.'] },
-    { id: 'inbox', a: 'ia', p: 180, d: 4, tools: ['n8n', 'Make', 'Zapier'],
+    { id: 'inbox', a: 'ia', d: 4, tools: ['n8n', 'Make'],
       es: ['Bandeja de entrada ordenada por IA', 'La IA lee cada email o mensaje que entra, lo etiqueta como venta, reclamo o soporte, redacta un borrador de respuesta y lo asigna a quien corresponde.'],
       en: ['AI-sorted inbox', 'AI reads every incoming email or message, tags it as sale, complaint or support, drafts a reply and assigns it to the right person.'] },
-    { id: 'comments', a: 'ia', p: 160, d: 4, tools: ['Make', 'n8n'],
+    { id: 'comments', a: 'ia', d: 4, tools: ['Make', 'n8n'],
       es: ['Respuestas a comentarios de Instagram y Facebook', 'Contesta comentarios en publicaciones y anuncios, manda el link por mensaje directo cuando alguien pregunta el precio y oculta el spam.'],
       en: ['Instagram and Facebook comment replies', 'Replies to comments on posts and ads, DMs the link when someone asks for the price and hides spam.'] },
-    { id: 'docs', a: 'ia', p: 200, d: 5, tools: ['n8n', 'Make'],
+    { id: 'docs', a: 'ia', d: 5, tools: ['n8n', 'Make'],
       es: ['Lectura automática de documentos', 'Facturas, comprobantes o formularios en PDF o foto: la IA extrae los datos y los carga en tu planilla o sistema. Vos solo revisás.'],
       en: ['Automatic document reading', 'Invoices, receipts or forms as PDF or photo: AI extracts the data and loads it into your sheet or system. You just review.'] },
-    { id: 'calls', a: 'ia', p: 150, d: 4, tools: ['Zapier', 'Make', 'n8n'],
+    { id: 'calls', a: 'ia', d: 4, tools: ['Make', 'n8n'],
       es: ['Resumen de llamadas y reuniones', 'La grabación de cada reunión se transcribe y se resume, y los próximos pasos se cargan como tareas en tu CRM o en Notion.'],
       en: ['Call and meeting summaries', 'Each meeting recording is transcribed and summarised, and next steps are added as tasks in your CRM or Notion.'] },
 
-    { id: 'orders', a: 'ecom', p: 100, d: 2, tools: ['Make', 'Zapier'],
+    { id: 'orders', a: 'ecom', d: 2, tools: ['Make', 'n8n'],
       es: ['Pedidos a planilla y logística', 'Cada venta de Tiendanube, Shopify o WooCommerce se registra en una planilla y se avisa a quien prepara el envío, con dirección y productos.'],
       en: ['Orders to sheet and fulfilment', 'Every Tiendanube, Shopify or WooCommerce sale is logged in a sheet and whoever packs the order gets the address and items.'] },
-    { id: 'carts', a: 'ecom', p: 140, d: 4, tools: ['Make', 'n8n'],
+    { id: 'carts', a: 'ecom', d: 4, tools: ['Make', 'n8n'],
       es: ['Recupero de carritos abandonados', 'Si alguien deja el carrito, recibe un mensaje por WhatsApp o email en el momento justo con el link para terminar la compra.'],
       en: ['Abandoned cart recovery', 'When someone leaves their cart they get a WhatsApp or email message at the right time with a link to finish checkout.'] },
-    { id: 'stock', a: 'ecom', p: 110, d: 3, tools: ['Make', 'Zapier'],
+    { id: 'stock', a: 'ecom', d: 3, tools: ['Make', 'n8n'],
       es: ['Alertas de stock bajo', 'Cuando un producto baja del mínimo te avisa y, si querés, arma el pedido al proveedor con las cantidades sugeridas.'],
       en: ['Low stock alerts', 'When a product drops below the minimum you get an alert and, if you want, a draft purchase order for your supplier.'] },
-    { id: 'reviews', a: 'ecom', p: 90, d: 2, tools: ['Zapier', 'Make'],
+    { id: 'reviews', a: 'ecom', d: 2, tools: ['Make', 'n8n'],
       es: ['Pedido de reseñas después de la entrega', 'Unos días después de la entrega le pide una reseña al cliente y te avisa si alguien deja una calificación baja para contactarlo antes.'],
       en: ['Post-delivery review requests', 'A few days after delivery it asks the customer for a review and alerts you to low ratings so you can reach out first.'] },
 
-    { id: 'invoices', a: 'admin', p: 200, d: 5, tools: ['Make', 'n8n'],
+    { id: 'invoices', a: 'admin', d: 5, tools: ['Make', 'n8n'],
       es: ['Facturación automática', 'Cada pago aprobado en Mercado Pago o Stripe genera la factura en tu sistema de facturación y se la envía al cliente por email.'],
       en: ['Automatic invoicing', 'Every approved Mercado Pago or Stripe payment creates the invoice in your billing system and emails it to the customer.'] },
-    { id: 'collections', a: 'admin', p: 150, d: 4, tools: ['Make', 'Zapier'],
+    { id: 'collections', a: 'admin', d: 4, tools: ['Make', 'n8n'],
       es: ['Cobranzas y recordatorios de pago', 'Avisos antes y después del vencimiento por WhatsApp o email, y la planilla de cobros se marca sola cuando entra el pago.'],
       en: ['Collections and payment reminders', 'Reminders before and after the due date by WhatsApp or email, and your receivables sheet updates itself when payment lands.'] },
-    { id: 'onboarding', a: 'admin', p: 120, d: 3, tools: ['Zapier', 'Make'],
+    { id: 'onboarding', a: 'admin', d: 3, tools: ['Make', 'n8n'],
       es: ['Alta de clientes nuevos', 'Cuando un cliente paga se crea su carpeta en Drive, recibe la bienvenida con los próximos pasos y se arman las tareas del equipo.'],
       en: ['New client onboarding', 'When a client pays, their Drive folder is created, they get a welcome with next steps and your team’s tasks are set up.'] },
-    { id: 'dashboard', a: 'admin', p: 200, d: 5, tools: ['Make', 'n8n'],
+    { id: 'dashboard', a: 'admin', d: 5, tools: ['Make', 'n8n'],
       es: ['Tablero semanal del negocio', 'Ventas, leads, gasto en anuncios y cobros en un tablero de Google Sheets o Looker Studio que se actualiza solo, con un resumen cada lunes.'],
       en: ['Weekly business dashboard', 'Sales, leads, ad spend and collections in a Google Sheets or Looker Studio dashboard that updates itself, with a summary every Monday.'] }
   ];
@@ -117,22 +114,24 @@
   /* ---------- TEXTOS DE LA INTERFAZ ---------- */
   var T = {
     es: {
-      todas: 'Todas', desde: 'desde', dias: 'días hábiles', agregar: 'Agregar', agregada: 'Agregada ✓',
-      elegir: 'Elegir este sistema', elegido: 'Elegido ✓', pagoUnico: 'pago único',
-      separado: 'por separado', una: 'automatización', varias: 'automatizaciones',
+      todas: 'Todas', plazo: 'Plazo', dias: 'días hábiles', agregar: 'Agregar', agregada: 'Agregada ✓',
+      elegir: 'Elegir este sistema', elegido: 'Elegido ✓', aCotizar: 'A cotizar', segun: 'según tu negocio',
+      una: 'automatización', varias: 'automatizaciones', elegida: 'elegida', elegidas: 'elegidas',
+      cotizamos: 'Te las cotizamos sin cargo por WhatsApp.', pedido: '¿Me pasan una cotización?',
       vacio: 'Todavía no elegiste ninguna. Podés hacerlo desde el <a href="#catalogo">catálogo</a> o contarnos tu caso acá.',
-      total: 'Total estimado', conDescuento: 'Con 15% de descuento por sistema:', errNombre: 'Escribí tu nombre para saber con quién hablamos.',
+      errNombre: 'Escribí tu nombre para saber con quién hablamos.',
       errTarea: 'Contanos qué querés automatizar o elegí algo del catálogo.',
       ok: 'Listo: se abrió WhatsApp con tu mensaje. Solo falta tocar enviar.',
       hola: 'Hola Adsorio 👋 Quiero automatizar parte de mi negocio.', nombre: 'Nombre', negocio: 'Negocio',
       usa: 'Herramientas que uso', tarea: 'Qué quiero automatizar', eligio: 'Me interesan estas automatizaciones'
     },
     en: {
-      todas: 'All', desde: 'from', dias: 'business days', agregar: 'Add', agregada: 'Added ✓',
-      elegir: 'Choose this system', elegido: 'Chosen ✓', pagoUnico: 'one-time payment',
-      separado: 'separately', una: 'automation', varias: 'automations',
+      todas: 'All', plazo: 'Build time', dias: 'business days', agregar: 'Add', agregada: 'Added ✓',
+      elegir: 'Choose this system', elegido: 'Chosen ✓', aCotizar: 'Quoted', segun: 'for your business',
+      una: 'automation', varias: 'automations', elegida: 'selected', elegidas: 'selected',
+      cotizamos: 'We\u2019ll quote them for free on WhatsApp.', pedido: 'Could you send me a quote?',
       vacio: 'You haven’t picked any yet. Choose from the <a href="#catalogo">catalogue</a> or tell us about your case here.',
-      total: 'Estimated total', conDescuento: '15% system discount applied:', errNombre: 'Tell us your name so we know who we’re talking to.',
+      errNombre: 'Tell us your name so we know who we’re talking to.',
       errTarea: 'Tell us what you want to automate or pick something from the catalogue.',
       ok: 'Done: WhatsApp is open with your message. Just hit send.',
       hola: 'Hi Adsorio 👋 I want to automate part of my business.', nombre: 'Name', negocio: 'Business',
@@ -151,17 +150,10 @@
 
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'es'; }
   function t(k) { return T[lang()][k]; }
-  function usd(n) { return 'US$' + n.toLocaleString(lang() === 'en' ? 'en-US' : 'es-AR'); }
-  function suma(ids) { return ids.reduce(function (a, id) { return a + (byId[id] ? byId[id].p : 0); }, 0); }
-  function precioSistema(ids) { return Math.round(suma(ids) * (1 - DESCUENTO_SISTEMAS) / 10) * 10; }
   function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function has(id) { return sel.indexOf(id) !== -1; }
   // Sistemas elegidos completos (sus automatizaciones no se repiten entre sistemas).
   function sistemasCompletos() { return SISTEMAS.filter(function (s) { return s.items.every(has); }); }
-  // Total de la selección: si hay un sistema completo, va con su descuento.
-  function total() {
-    return sistemasCompletos().reduce(function (a, s) { return a - (suma(s.items) - precioSistema(s.items)); }, suma(sel));
-  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(sel)); } catch (e) {} }
   function $(s) { return document.querySelector(s); }
 
@@ -193,7 +185,7 @@
         '<h3>' + i[L][0] + '</h3>' +
         '<p>' + i[L][1] + '</p>' +
         '<div class="auto-tools">' + i.tools.map(function (x) { return '<span class="pill">' + x + '</span>'; }).join('') + '</div>' +
-        '<div class="auto-foot"><div class="auto-cost"><span>' + t('desde') + '</span><b>' + usd(i.p) + '</b><span>' + i.d + ' ' + t('dias') + '</span></div>' +
+        '<div class="auto-foot"><div class="auto-cost"><span>' + t('plazo') + '</span><b>' + i.d + ' ' + t('dias') + '</b></div>' +
         '<button class="btn btn--sm ' + (on ? 'btn--primary' : 'btn--ghost') + '" type="button" data-add="' + i.id + '" aria-pressed="' + on + '">' + (on ? t('agregada') : t('agregar')) + '</button></div>' +
         '</article>';
     }).join('');
@@ -208,7 +200,7 @@
       var all = s.items.every(has);
       return '<article class="plan' + (all ? ' is-on' : '') + '">' +
         '<h3>' + s[L][0] + '</h3>' +
-        '<div class="price"><span class="from">' + t('pagoUnico') + '</span><b>' + usd(precioSistema(s.items)) + '</b><span><s>' + usd(suma(s.items)) + '</s> ' + t('separado') + '</span></div>' +
+        '<div class="price"><b class="quote">' + t('aCotizar') + '</b><span>' + t('segun') + '</span></div>' +
         '<p class="desc">' + s[L][1] + '</p>' +
         '<ul>' + s.items.map(function (id) { return '<li>' + byId[id][L][0] + '</li>'; }).join('') + '</ul>' +
         '<button class="btn btn--block ' + (all ? 'btn--primary' : 'btn--ghost') + '" type="button" data-sys="' + n + '" aria-pressed="' + all + '">' + (all ? t('elegido') : t('elegir')) + '</button>' +
@@ -225,15 +217,13 @@
       document.body.classList.toggle('has-cart', n > 0);
       $('#cart-n').textContent = n;
       $('#cart-label').textContent = n === 1 ? t('una') : t('varias');
-      $('#cart-from').textContent = t('desde');
-      $('#cart-sum').textContent = usd(total());
+      $('#cart-tail').textContent = n === 1 ? t('elegida') : t('elegidas');
     }
     var box = $('#picked');
     if (box) {
       box.innerHTML = n
-        ? '<ul class="picked">' + sel.map(function (id) { return '<li><span>' + byId[id][L][0] + '</span><b>' + t('desde') + ' ' + usd(byId[id].p) + '</b></li>'; }).join('') + '</ul>' +
-          (sistemasCompletos().length ? '<p class="picked-empty" style="margin-top:.6rem">' + t('conDescuento') + ' ' + sistemasCompletos().map(function (s) { return s[L][0]; }).join(', ') + '</p>' : '') +
-          '<div class="picked-total"><span>' + t('total') + '</span><span>' + t('desde') + ' ' + usd(total()) + '</span></div>'
+        ? '<ul class="picked">' + sel.map(function (id) { return '<li><span>' + byId[id][L][0] + '</span><b>' + byId[id].d + ' ' + t('dias') + '</b></li>'; }).join('') + '</ul>' +
+          '<p class="picked-empty" style="margin-top:.8rem">' + t('cotizamos') + '</p>'
         : '<p class="picked-empty">' + t('vacio') + '</p>';
     }
   }
@@ -293,14 +283,14 @@
       lineas.push('', '⚙️ *' + t('eligio') + '*');
       var enSistema = [];
       sistemasCompletos().forEach(function (s) {
-        lineas.push('• *' + s[L][0] + '* (' + usd(precioSistema(s.items)) + '): ' + s.items.map(function (id) { return byId[id][L][0]; }).join(', '));
+        lineas.push('• *' + s[L][0] + '*: ' + s.items.map(function (id) { return byId[id][L][0]; }).join(', '));
         enSistema = enSistema.concat(s.items);
       });
       sel.filter(function (id) { return enSistema.indexOf(id) === -1; }).forEach(function (id) {
-        lineas.push('• ' + byId[id][L][0] + ' (' + t('desde') + ' ' + usd(byId[id].p) + ')');
+        lineas.push('• ' + byId[id][L][0]);
       });
-      lineas.push('*' + t('total') + ':* ' + t('desde') + ' ' + usd(total()));
     }
+    lineas.push('', t('pedido'));
     var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lineas.join('\n'));
     var w = window.open(url, '_blank');
     if (w) w.opener = null; else location.href = url;
