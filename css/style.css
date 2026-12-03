@@ -994,3 +994,9 @@ ul.checks li::before{content:"✓";color:rgb(var(--brand));flex:none}
 @media (max-width:760px){
   .tools-grid{grid-template-columns:1fr}
 }
+
+/* Servicios: cuánto se automatiza (Todo / Casi todo / Una parte) */
+.level{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.02em;padding:.25rem .7rem;
+  border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.level--3{background:rgb(var(--brand));border-color:rgb(var(--brand));color:#fff}
+.level--2{background:var(--brand-soft);border-color:rgb(var(--brand) / .4);color:var(--brand-ink)}
