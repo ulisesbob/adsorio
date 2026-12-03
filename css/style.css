@@ -797,8 +797,8 @@ a,button,summary,.tile,.filter{-webkit-tap-highlight-color:rgba(0,0,0,0)}
 }
 
 /* ---------- 12. AUTOMATIZACIONES ----------
-   Lo nuevo del sitio de automatizaciones: el flujo del hero, las métricas
-   y las herramientas. Todo con las mismas variables, así los dos temas y
+   Lo nuevo del sitio de automatizaciones: el flujo del hero, los ejemplos
+   interactivos y "cómo funciona". Todo con las mismas variables, así los dos temas y
    el blanco y negro siguen iguales.
    ------------------------------------------------------------------ */
 
@@ -826,25 +826,112 @@ a,button,summary,.tile,.filter{-webkit-tap-highlight-color:rgba(0,0,0,0)}
 .flowcard-foot{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line)}
 .flowcard-foot .pill{font-size:.78rem}
 
-/* Las tres métricas del hero en una sola fila (en celular, la regla
-   de la sección 11 las pasa a dos columnas y acá la tercera ocupa la fila) */
-@media (min-width:521px){
-  .hero-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1.2rem 1.6rem}
-}
+/* ---------- Ejemplos interactivos (js/ejemplos.js) ---------- */
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.demo{display:flex;flex-direction:column;gap:1rem;padding:1.4rem;min-width:0}
+.demo:hover{transform:none}
+.demo-head{display:flex;flex-direction:column;gap:.6rem}
+.demo-head h3{margin:0}
+.demo-tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.demo-tools .pill{padding:.25rem .7rem;font-size:.76rem}
+.demo-stage{flex:1;display:flex;flex-direction:column;gap:.7rem;min-height:310px;padding:.9rem;
+  border-radius:var(--radius-sm);background:var(--bg-soft);border:1px solid var(--line)}
+.demo-stage--split{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:start}
+.demo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;min-height:2.5rem}
+.demo-hint{width:100%;font-size:.8rem;color:var(--muted)}
+.chip{font:inherit;font-size:.88rem;font-weight:500;padding:.5rem .95rem;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--text);
+  transition:border-color .18s,background .18s,color .18s}
+.chip:hover{border-color:rgb(var(--brand));color:var(--brand-ink);background:var(--brand-soft)}
 
-/* Herramientas */
-.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
-.tools-grid .card h3{font-size:1.6rem}
-.tools-grid .fit{color:var(--text);font-weight:500;margin:.2rem 0 1rem;font-size:1rem}
-.tools-grid ul li{display:flex;gap:.6rem;padding:.3rem 0;color:var(--muted);font-size:.95rem}
-.tools-grid ul li::before{content:"✓";color:rgb(var(--brand));flex:none}
+/* Teléfono y chat */
+.phone{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--surface);overflow:hidden}
+.phone-bar{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+.phone-bar b{display:block;font-family:var(--font-display);font-size:.95rem;line-height:1.2}
+.phone-bar small{display:block;font-size:.75rem;color:var(--muted)}
+.avatar{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:var(--accent);color:var(--accent-ink);font-family:var(--font-display);font-weight:600;font-size:.9rem}
+.demo-stage > .phone{flex:1}
+.chat{flex:1 1 0;display:flex;flex-direction:column;gap:.45rem;min-height:250px;max-height:360px;padding:.8rem;overflow-y:auto;scroll-behavior:smooth}
+.msg{max-width:86%;padding:.55rem .8rem;border-radius:14px;font-size:.9rem;line-height:1.4;animation:demo-pop .28s var(--ease) both}
+.msg--them{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px}
+.msg--me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
+.typing{display:flex;gap:4px;padding:.75rem .85rem}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:demo-dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
 
-/* Contacto */
-.info-card .wa-link{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+/* Tienda, planilla y avisos */
+.shop{display:flex;align-items:center;gap:.8rem;padding:.7rem;border:1px solid var(--line);
+  border-radius:var(--radius-sm);background:var(--surface)}
+.shop-img{flex:none;width:48px;height:48px;border-radius:10px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-ink)}
+.shop-img svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.shop-info{flex:1;min-width:0}
+.shop-info b{display:block;font-family:var(--font-display);font-size:1rem}
+.shop-info span{font-size:.85rem}
+.shop .btn{flex:none}
+.shop .btn:disabled{opacity:.45;cursor:not-allowed}
+.sheet-wrap{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);overflow-x:auto}
+.sheet{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}
+.sheet th{text-align:left;padding:.5rem .7rem;background:var(--surface-2);color:var(--muted);
+  font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.sheet td{padding:.5rem .7rem;border-top:1px solid var(--line);white-space:nowrap}
+.sheet .st{color:var(--muted)}
+.sheet .st--paid{color:var(--brand-ink);font-weight:600}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.feed li{padding:.5rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  font-size:.86rem;animation:demo-pop .3s var(--ease) both}
+
+/* Agenda */
+.agenda{padding:.8rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
+.agenda-title{display:block;margin-bottom:.6rem;font-family:var(--font-display);font-size:.95rem}
+.agenda ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.slot{display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem}
+.slot-time{font-family:var(--font-display);font-weight:600;font-variant-numeric:tabular-nums}
+.slot--free{color:var(--muted);border-style:dashed}
+.slot--pending{border-color:rgb(var(--brand) / .55);background:var(--brand-soft)}
+.slot--ok{background:var(--surface-2)}
+
+/* Factura y pasos */
+.invoice{padding:1rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
+.invoice-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
+.invoice-top b{display:block;font-family:var(--font-display)}
+.invoice-top small{display:block;font-size:.82rem}
+.invoice-amount{display:block;margin-top:.6rem;font-family:var(--font-display);font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+.badge{flex:none;padding:.3rem .65rem;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.badge--due{background:var(--surface-2);color:var(--text)}
+.badge--late{background:var(--brand-soft);color:var(--brand-ink)}
+.badge--paid{background:var(--accent);color:var(--accent-ink)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
+.tl li{position:relative;padding:.55rem .6rem .55rem 2.1rem;border-radius:10px;color:var(--muted);font-size:.9rem}
+.tl li::before{content:"";position:absolute;left:.6rem;top:50%;width:16px;height:16px;margin-top:-8px;
+  border-radius:50%;border:2px solid var(--line-strong);background:var(--surface);
+  display:grid;place-items:center;font-size:.6rem;font-weight:700;color:#fff}
+.tl li.is-done{color:var(--text)}
+.tl li.is-done::before{content:"✓";background:rgb(var(--brand));border-color:rgb(var(--brand))}
+.tl li.is-skip{text-decoration:line-through;opacity:.6}
+
+.is-new{animation:demo-flash 1.6s var(--ease)}
+@keyframes demo-pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes demo-dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes demo-flash{0%{background:rgb(var(--brand) / .22)}100%{background:transparent}}
+
+/* Cómo funciona, en tres líneas */
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;counter-reset:how}
+.how li{counter-increment:how;padding:1.4rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.how li::before{content:"0" counter(how);display:block;margin-bottom:.8rem;font-family:var(--font-display);
+  font-size:1.5rem;font-weight:700;line-height:1;color:rgb(var(--brand))}
+.how b{display:block;font-family:var(--font-display);font-size:1.2rem;font-weight:600;line-height:1.2}
+.how span{display:block;margin-top:.3rem;color:var(--muted);font-size:.95rem}
 
 @media (max-width:980px){
-  .tools-grid{grid-template-columns:1fr}
   .flowcard{max-width:560px}
+  .demo-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .how{grid-template-columns:1fr}
 }
 @media (max-width:520px){
   .flowcard{padding:1.15rem}
@@ -852,13 +939,20 @@ a,button,summary,.tile,.filter{-webkit-tap-highlight-color:rgba(0,0,0,0)}
   .node-ico{width:40px;height:40px}
   .flow::before{left:19px}
   .flow-token{left:15px}
-  .hero-stats div:last-child{grid-column:1 / -1}
+  .demo{padding:1rem}
+  .demo-stage{padding:.6rem}
+  .demo-stage--split .chat{min-height:170px}
+  .sheet th,.sheet td{padding:.45rem .5rem}
 }
 /* A 320px el header se pasaba del ancho de la pantalla. */
+@media (max-width:380px){
+  .sheet th:nth-child(2),.sheet td:nth-child(2){display:none}
+}
 @media (max-width:360px){
   .nav-actions{gap:.35rem}
   .lang button{padding:.5rem}
 }
 @media (prefers-reduced-motion:reduce){
   .flow-token{display:none}
+  .msg,.feed li,.is-new,.typing i{animation:none}
 }

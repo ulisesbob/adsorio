@@ -3,22 +3,22 @@
   "redirects": [
     {
       "source": "/work",
-      "destination": "/#que-hacemos",
+      "destination": "/#ejemplos",
       "permanent": true
     },
     {
       "source": "/services",
-      "destination": "/#que-hacemos",
+      "destination": "/#ejemplos",
       "permanent": true
     },
     {
       "source": "/supercomputer",
-      "destination": "/#herramientas",
+      "destination": "/#ejemplos",
       "permanent": true
     },
     {
       "source": "/pricing",
-      "destination": "/#que-hacemos",
+      "destination": "/#ejemplos",
       "permanent": true
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "source": "/anuncios-con-ia-para-ecommerce",
-      "destination": "/#que-hacemos",
+      "destination": "/#ejemplos",
       "permanent": true
     }
   ]

@@ -1,7 +1,7 @@
 /* ============================================================
    Adsorio — JS del sitio, sin dependencias.
    Módulos: idioma · tema · nav · reveal · profundidad 3D · varios
-   El formulario a WhatsApp vive aparte, en js/contacto.js.
+   Los ejemplos interactivos viven aparte, en js/ejemplos.js.
    ============================================================ */
 (function () {
   'use strict';
