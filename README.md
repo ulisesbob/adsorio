@@ -4,16 +4,32 @@ Sitio estático de Adsorio: automatizaciones con Make y n8n.
 Mantiene el estilo del sitio anterior (logo, blanco y negro, Jost + Inter,
 modo claro/oscuro y ES/EN).
 
-- `index.html` — la página principal: el flujo del hero, los ejemplos para probar, cómo funciona y WhatsApp.
-- `privacy.html` — política de privacidad (se sirve en `/privacy`).
-- `css/style.css` — la hoja de estilos del sitio anterior; lo nuevo está en la sección 12.
+## Páginas
+
+Vercel sirve cada archivo sin el `.html` (`/servicios`, `/contacto`…).
+
+- `index.html` — Inicio: el flujo del hero, las 5 áreas, 2 ejemplos para probar, los pasos y el cierre.
+- `servicios.html` — las 5 áreas, cada una con ejemplos de automatizaciones y herramientas.
+- `ejemplos.html` — los 4 ejemplos interactivos.
+- `como-trabajamos.html` — los 4 pasos, qué incluye cada proyecto y Make o n8n.
+- `preguntas.html` — preguntas frecuentes.
+- `contacto.html` — formulario que arma el mensaje y abre WhatsApp.
+- `privacy.html` — política de privacidad.
+
+El header y el footer están repetidos en cada página: si cambia un link del
+menú, hay que cambiarlo en todas.
+
+## Archivos
+
+- `css/style.css` — la hoja de estilos del sitio anterior; lo nuevo está en las secciones 12 y 13.
 - `js/main.js` — idioma, tema, menú y animaciones.
-- `js/ejemplos.js` — los 4 ejemplos interactivos. Son simulaciones en el navegador: no usan IA ni gastan operaciones de Make o n8n. Los textos (ES/EN) están arriba, en `T`.
-- `vercel.json` — URLs limpias y redirecciones de las páginas viejas (/work, /pricing, /contact…).
+- `js/ejemplos.js` — los ejemplos interactivos (Inicio y Ejemplos). Son simulaciones en el navegador: no usan IA ni gastan operaciones de Make o n8n. Los textos (ES/EN) están arriba, en `T`.
+- `js/contacto.js` — el formulario de contacto. No guarda ni envía nada: abre WhatsApp con el mensaje armado.
+- `vercel.json` — URLs limpias y redirecciones de las páginas viejas (/work, /services, /pricing, /contact…).
 
 ## Lo que se edita seguido
 
-- El número de WhatsApp está en los links `wa.me` de `index.html` y `privacy.html`.
+- El número de WhatsApp está en los links `wa.me` de cada página y en `js/contacto.js`.
 - Los textos fijos se traducen con el atributo `data-en` de cada elemento.
 
 No hay precios publicados: todo se cotiza por WhatsApp.

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ejemplos — Adsorio</title>
+<meta name="description" content="Probá cuatro automatizaciones: WhatsApp que responde solo, ventas anotadas solas, turnos que se confirman y cobranza automática."
+      data-en-attr-content="Try four automations: WhatsApp that answers itself, sales logged automatically, self-confirming appointments and automatic collections.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.adsorio.com/ejemplos">
+<meta property="og:title" content="Ejemplos — Adsorio">
+<meta property="og:description" content="Probá cuatro automatizaciones: WhatsApp que responde solo, ventas anotadas solas, turnos que se confirman y cobranza automática.">
+<!-- Absoluta a propósito: Facebook, LinkedIn, WhatsApp y X descartan
+     una og:image relativa y comparten el link sin imagen. -->
+<meta property="og:image" content="https://www.adsorio.com/assets/img/og-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.adsorio.com/ejemplos">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+(function(){try{var t=localStorage.getItem('adsorio-theme');
+if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+</head><body>
+<a class="skip" href="#main" data-en="Skip to content">Ir al contenido</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" data-open="false" aria-label="Principal">
+      <a class="logo" href="/"><img class="mark" src="assets/img/logo-mark-dark.png" alt="" width="512" height="462">Adsorio</a>
+      <ul class="nav-links">
+        <li><a href="/servicios" data-en="Services">Servicios</a></li>
+        <li><a href="/ejemplos" aria-current="page" data-en="Examples">Ejemplos</a></li>
+        <li><a href="/como-trabajamos" data-en="How we work">Cómo trabajamos</a></li>
+        <li><a href="/preguntas" data-en="FAQ">Preguntas</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro"
+                data-en-attr-aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="/contacto" data-en="Contact">Contacto</a>
+        <button class="burger" type="button" aria-label="Menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ ENCABEZADO ============ -->
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow" data-en="Examples">Ejemplos</span>
+    <h1 style="margin-top:.9rem" data-en="Automations you can try">Automatizaciones que podés probar</h1>
+    <p class="lead" data-en="Four automations we build every week, simulated with sample data. Tap the buttons and watch what happens on its own.">Cuatro automatizaciones que armamos seguido, simuladas con datos de ejemplo. Tocá los botones y mirá lo que pasa solo.</p>
+  </div>
+</section>
+
+<!-- Simulaciones en el navegador (js/ejemplos.js): no llaman a ningún
+     servicio, no usan IA ni gastan operaciones de Make o n8n. -->
+<section class="section">
+  <div class="container">
+    <div class="demo-grid">
+      <article class="card demo reveal" id="demo-chat">
+        <div class="demo-head">
+          <h3 data-en="WhatsApp that answers itself">WhatsApp que responde solo</h3>
+          <p class="demo-desc" data-en="Answers the usual questions instantly, day and night, and hands the chat to a person when it matters.">Responde al instante las preguntas de siempre, de día y de noche, y pasa la charla a una persona cuando importa.</p>
+          <div class="demo-tools"><span class="pill">WhatsApp</span><span class="pill">n8n</span></div>
+        </div>
+        <div class="demo-stage" aria-live="polite"></div>
+        <div class="demo-actions"></div>
+      </article>
+      <article class="card demo reveal" id="demo-venta">
+        <div class="demo-head">
+          <h3 data-en="Every sale, logged automatically">Cada venta, anotada sola</h3>
+          <p class="demo-desc" data-en="Every purchase goes into your sheet, the shipping team gets an alert and stock is kept in check.">Cada compra se anota en tu planilla, avisa a envíos y controla el stock sin que nadie cargue nada.</p>
+          <div class="demo-tools"><span class="pill">Tiendanube</span><span class="pill">Google Sheets</span><span class="pill">Make</span></div>
+        </div>
+        <div class="demo-stage" aria-live="polite"></div>
+        <div class="demo-actions"></div>
+      </article>
+      <article class="card demo reveal" id="demo-turnos">
+        <div class="demo-head">
+          <h3 data-en="Appointments that confirm themselves">Turnos que se confirman solos</h3>
+          <p class="demo-desc" data-en="Reminds the client the day before, confirms or reschedules, and your calendar updates itself.">Recuerda el turno el día anterior, confirma o reprograma, y tu agenda se actualiza sola.</p>
+          <div class="demo-tools"><span class="pill">Google Calendar</span><span class="pill">WhatsApp</span><span class="pill">n8n</span></div>
+        </div>
+        <div class="demo-stage demo-stage--split" aria-live="polite"></div>
+        <div class="demo-actions"></div>
+      </article>
+      <article class="card demo reveal" id="demo-cobro">
+        <div class="demo-head">
+          <h3 data-en="Collections without chasing anyone">Cobranza sin perseguir a nadie</h3>
+          <p class="demo-desc" data-en="Sends reminders before and after the due date, records the payment and sends the invoice.">Avisa antes y después del vencimiento, registra el pago y manda la factura.</p>
+          <div class="demo-tools"><span class="pill">Mercado Pago</span><span class="pill">Gmail</span><span class="pill">Make</span></div>
+        </div>
+        <div class="demo-stage" aria-live="polite"></div>
+        <div class="demo-actions"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2 data-en="What do you want to automate?">¿Qué querés automatizar?</h2>
+      <p class="lead" style="max-width:46ch;margin:0 auto" data-en="Tell us what repeats in your business. The diagnosis and quote are free, and we reply the same business day.">Contanos qué se repite en tu negocio. El diagnóstico y la cotización son gratis, y te respondemos en el día hábil.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contacto" data-en="Get your free diagnosis">Pedí tu diagnóstico gratis</a>
+        <a class="btn btn--ghost" href="https://wa.me/5493764125621?text=Hola%20Adsorio%20%F0%9F%91%8B%20Quiero%20automatizar%20algo%20en%20mi%20negocio." data-en-attr-href="https://wa.me/5493764125621?text=Hi%20Adsorio%20%F0%9F%91%8B%20I%20want%20to%20automate%20something%20in%20my%20business." target="_blank" rel="noopener" data-en="Message us on WhatsApp">Escribinos por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:1rem"><img class="mark" src="assets/img/logo-mark-dark.png" alt="" width="512" height="462">Adsorio</a>
+        <p class="muted" style="max-width:34ch;font-size:.95rem" data-en="Automations with Make and n8n for businesses that want to stop doing by hand what a machine does better.">Automatizaciones con Make y n8n para negocios que quieren dejar de hacer a mano lo que una máquina hace mejor.</p>
+      </div>
+      <div>
+        <h4 data-en="Site">Sitio</h4>
+        <ul>
+          <li><a href="/servicios" data-en="Services">Servicios</a></li>
+          <li><a href="/ejemplos" data-en="Examples">Ejemplos</a></li>
+          <li><a href="/como-trabajamos" data-en="How we work">Cómo trabajamos</a></li>
+          <li><a href="/preguntas" data-en="FAQ">Preguntas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Contact">Contacto</h4>
+        <ul>
+          <li><a href="/contacto" data-en="Contact form">Formulario</a></li>
+          <li><a href="https://wa.me/5493764125621?text=Hola%20Adsorio%20%F0%9F%91%8B%20Quiero%20automatizar%20algo%20en%20mi%20negocio." data-en-attr-href="https://wa.me/5493764125621?text=Hi%20Adsorio%20%F0%9F%91%8B%20I%20want%20to%20automate%20something%20in%20my%20business." target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Adsorio</span>
+      <span><a href="/privacy" data-en="Privacy policy">Política de privacidad</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/ejemplos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

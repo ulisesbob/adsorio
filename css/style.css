@@ -970,3 +970,27 @@ a,button,summary,.tile,.filter{-webkit-tap-highlight-color:rgba(0,0,0,0)}
   .flow-token{display:none}
   .msg,.feed li,.is-new,.typing i{animation:none}
 }
+
+/* =========================================================
+   13. PÁGINAS INTERNAS
+   ========================================================= */
+.more-link{margin-top:1.8rem}
+.more-link a{font-weight:600;color:var(--brand-ink);text-decoration:underline;text-underline-offset:4px}
+.more-link a:hover{color:rgb(var(--brand))}
+
+/* Servicios: texto a la izquierda, ejemplos a la derecha */
+.service-title{font-size:clamp(1.7rem,3vw,2.3rem);margin-top:.7rem}
+.service-card{padding:clamp(1.3rem,2.5vw,1.8rem)}
+.service-card h3{font-size:1rem;margin-bottom:.5rem}
+
+ul.checks li{display:flex;gap:.6rem;padding:.35rem 0;color:var(--muted);font-size:.97rem}
+ul.checks li::before{content:"✓";color:rgb(var(--brand));flex:none}
+.fit{color:var(--muted);margin-bottom:.6rem}
+
+.includes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.includes h3{font-size:1.15rem}
+.includes p{color:var(--muted);font-size:.95rem;margin:0}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+@media (max-width:760px){
+  .tools-grid{grid-template-columns:1fr}
+}

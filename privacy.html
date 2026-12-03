@@ -27,7 +27,7 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
 </script>
 </head>
 <body>
-<a class="skip" href="/#main" data-en="Skip to content">Ir al contenido</a>
+<a class="skip" href="#main" data-en="Skip to content">Ir al contenido</a>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header">
@@ -35,11 +35,10 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
     <nav class="nav" data-open="false" aria-label="Principal">
       <a class="logo" href="/"><img class="mark" src="assets/img/logo-mark-dark.png" alt="" width="512" height="462">Adsorio</a>
       <ul class="nav-links">
-        <li><a href="/#ejemplos" data-en="Examples">Ejemplos</a></li>
-        <li><a href="/#que-hacemos" data-en="What we automate">Qué automatizamos</a></li>
-        <li><a href="/#como-funciona" data-en="How it works">Cómo funciona</a></li>
-        <li><a href="/#preguntas" data-en="FAQ">Preguntas</a></li>
-        <li><a href="/#contacto" data-en="Contact">Contacto</a></li>
+        <li><a href="/servicios" data-en="Services">Servicios</a></li>
+        <li><a href="/ejemplos" data-en="Examples">Ejemplos</a></li>
+        <li><a href="/como-trabajamos" data-en="How we work">Cómo trabajamos</a></li>
+        <li><a href="/preguntas" data-en="FAQ">Preguntas</a></li>
       </ul>
       <div class="nav-actions">
         <div class="lang" role="group" aria-label="Idioma / Language">
@@ -51,7 +50,7 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
           <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg>
           <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"/></svg>
         </button>
-        <a class="btn btn--primary btn--sm" href="/#contacto" data-en="Get a quote">Pedí tu presupuesto</a>
+        <a class="btn btn--primary btn--sm" href="/contacto" data-en="Contact">Contacto</a>
         <button class="burger" type="button" aria-label="Menú" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -94,6 +93,7 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
       <ul class="stack-sm muted" style="font-size:.95rem">
         <li data-en="· Your language (ES/EN) and light/dark theme preference.">· Tu idioma (ES/EN) y tu preferencia de tema claro u oscuro.</li>
         <li data-en="· Nothing from the examples: they are simulations that don't save or send anything.">· Nada de los ejemplos: son simulaciones que no guardan ni envían nada.</li>
+        <li data-en="· Nothing from the contact form: it only writes the message and opens WhatsApp, and you decide whether to send it.">· Nada del formulario de contacto: solo arma el mensaje y abre WhatsApp, y vos decidís si lo enviás.</li>
       </ul>
       <p class="muted" style="font-size:.9rem" data-en="None of this leaves your device. You can delete it anytime by clearing this site's data in your browser.">Nada de eso sale de tu dispositivo. Podés borrarlo cuando quieras limpiando los datos de este sitio en tu navegador.</p>
     </div>
@@ -141,25 +141,22 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
     <div class="footer-grid">
       <div>
         <a class="logo" href="/" style="margin-bottom:1rem"><img class="mark" src="assets/img/logo-mark-dark.png" alt="" width="512" height="462">Adsorio</a>
-        <p class="muted" style="max-width:34ch;font-size:.95rem"
-           data-en="Automations with Make and n8n for businesses that want to stop doing by hand what a machine does better.">
-          Automatizaciones con Make y n8n para negocios que quieren dejar de hacer a mano lo que una máquina hace mejor.
-        </p>
+        <p class="muted" style="max-width:34ch;font-size:.95rem" data-en="Automations with Make and n8n for businesses that want to stop doing by hand what a machine does better.">Automatizaciones con Make y n8n para negocios que quieren dejar de hacer a mano lo que una máquina hace mejor.</p>
       </div>
       <div>
         <h4 data-en="Site">Sitio</h4>
         <ul>
-          <li><a href="/#ejemplos" data-en="Examples">Ejemplos</a></li>
-          <li><a href="/#que-hacemos" data-en="What we automate">Qué automatizamos</a></li>
-          <li><a href="/#como-funciona" data-en="How it works">Cómo funciona</a></li>
-          <li><a href="/#preguntas" data-en="FAQ">Preguntas</a></li>
-            <li><a href="/#contacto" data-en="Contact">Contacto</a></li>
+          <li><a href="/servicios" data-en="Services">Servicios</a></li>
+          <li><a href="/ejemplos" data-en="Examples">Ejemplos</a></li>
+          <li><a href="/como-trabajamos" data-en="How we work">Cómo trabajamos</a></li>
+          <li><a href="/preguntas" data-en="FAQ">Preguntas</a></li>
         </ul>
       </div>
       <div>
         <h4 data-en="Contact">Contacto</h4>
         <ul>
-          <li><a href="https://wa.me/5493764125621">WhatsApp</a></li>
+          <li><a href="/contacto" data-en="Contact form">Formulario</a></li>
+          <li><a href="https://wa.me/5493764125621?text=Hola%20Adsorio%20%F0%9F%91%8B%20Quiero%20automatizar%20algo%20en%20mi%20negocio." data-en-attr-href="https://wa.me/5493764125621?text=Hi%20Adsorio%20%F0%9F%91%8B%20I%20want%20to%20automate%20something%20in%20my%20business." target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </div>
     </div>

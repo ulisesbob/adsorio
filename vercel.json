@@ -3,37 +3,42 @@
   "redirects": [
     {
       "source": "/work",
-      "destination": "/#ejemplos",
+      "destination": "/ejemplos",
       "permanent": true
     },
     {
       "source": "/services",
-      "destination": "/#ejemplos",
+      "destination": "/servicios",
       "permanent": true
     },
     {
       "source": "/supercomputer",
-      "destination": "/#ejemplos",
+      "destination": "/servicios",
       "permanent": true
     },
     {
       "source": "/pricing",
-      "destination": "/#ejemplos",
+      "destination": "/contacto",
       "permanent": true
     },
     {
       "source": "/contact",
-      "destination": "/#contacto",
+      "destination": "/contacto",
       "permanent": true
     },
     {
       "source": "/contratar",
-      "destination": "/#contacto",
+      "destination": "/contacto",
       "permanent": true
     },
     {
       "source": "/brief",
-      "destination": "/#contacto",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/preguntas",
       "permanent": true
     },
     {
@@ -43,7 +48,7 @@
     },
     {
       "source": "/anuncios-con-ia-para-ecommerce",
-      "destination": "/#ejemplos",
+      "destination": "/servicios",
       "permanent": true
     }
   ]
