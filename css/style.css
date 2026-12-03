@@ -826,12 +826,22 @@ a,button,summary,.tile,.filter{-webkit-tap-highlight-color:rgba(0,0,0,0)}
 .flowcard-foot{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--line)}
 .flowcard-foot .pill{font-size:.78rem}
 
+/* Las tres métricas del hero en una fila (en celular, la sección 11 las
+   pasa a dos columnas y la tercera ocupa la fila de abajo) */
+@media (min-width:521px){
+  .hero-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1.2rem 1.6rem}
+}
+
+/* Qué automatizamos */
+.areas{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
 /* ---------- Ejemplos interactivos (js/ejemplos.js) ---------- */
 .demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
 .demo{display:flex;flex-direction:column;gap:1rem;padding:1.4rem;min-width:0}
 .demo:hover{transform:none}
 .demo-head{display:flex;flex-direction:column;gap:.6rem}
 .demo-head h3{margin:0}
+.demo-desc{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
 .demo-tools{display:flex;flex-wrap:wrap;gap:.4rem}
 .demo-tools .pill{padding:.25rem .7rem;font-size:.76rem}
 .demo-stage{flex:1;display:flex;flex-direction:column;gap:.7rem;min-height:310px;padding:.9rem;
@@ -919,18 +929,21 @@ a,button,summary,.tile,.filter{-webkit-tap-highlight-color:rgba(0,0,0,0)}
 @keyframes demo-flash{0%{background:rgb(var(--brand) / .22)}100%{background:transparent}}
 
 /* Cómo funciona, en tres líneas */
-.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;counter-reset:how}
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;counter-reset:how}
 .how li{counter-increment:how;padding:1.4rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
 .how li::before{content:"0" counter(how);display:block;margin-bottom:.8rem;font-family:var(--font-display);
   font-size:1.5rem;font-weight:700;line-height:1;color:rgb(var(--brand))}
-.how b{display:block;font-family:var(--font-display);font-size:1.2rem;font-weight:600;line-height:1.2}
+.how b{display:block;font-family:var(--font-display);font-size:1.15rem;font-weight:600;line-height:1.2}
 .how span{display:block;margin-top:.3rem;color:var(--muted);font-size:.95rem}
 
 @media (max-width:980px){
   .flowcard{max-width:560px}
   .demo-grid{grid-template-columns:1fr}
 }
-@media (max-width:760px){
+@media (max-width:1000px){
+  .how{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
   .how{grid-template-columns:1fr}
 }
 @media (max-width:520px){
@@ -942,6 +955,7 @@ a,button,summary,.tile,.filter{-webkit-tap-highlight-color:rgba(0,0,0,0)}
   .demo{padding:1rem}
   .demo-stage{padding:.6rem}
   .demo-stage--split .chat{min-height:170px}
+  .hero-stats div:last-child{grid-column:1 / -1}
   .sheet th,.sheet td{padding:.45rem .5rem}
 }
 /* A 320px el header se pasaba del ancho de la pantalla. */
