@@ -17,8 +17,6 @@ modo claro/oscuro y ES/EN).
 - Los textos fijos se traducen con el atributo `data-en` de cada elemento.
 
 No hay precios publicados: todo se cotiza por WhatsApp.
-El diagnóstico gratis lo hace un asistente de voz con IA (ElevenLabs). Su link se manda
-por WhatsApp a quien lo pide; no está publicado en el sitio.
 
 ## Publicar
 
