@@ -35,10 +35,10 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
     <nav class="nav" data-open="false" aria-label="Principal">
       <a class="logo" href="/"><img class="mark" src="assets/img/logo-mark-dark.png" alt="" width="512" height="462">Adsorio</a>
       <ul class="nav-links">
-        <li><a href="/#catalogo" data-en="Catalogue">Catálogo</a></li>
-        <li><a href="/#sistemas" data-en="Systems">Sistemas</a></li>
+        <li><a href="/#que-hacemos" data-en="What we do">Qué hacemos</a></li>
         <li><a href="/#herramientas" data-en="Tools">Herramientas</a></li>
         <li><a href="/#como-funciona" data-en="How it works">Cómo funciona</a></li>
+        <li><a href="/#diagnostico" data-en="Free diagnosis">Diagnóstico gratis</a></li>
         <li><a href="/#contacto" data-en="Contact">Contacto</a></li>
       </ul>
       <div class="nav-actions">
@@ -79,12 +79,12 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
 
     <div class="info-card">
       <h3 data-en="What data we collect">Qué datos recolectamos</h3>
-      <p data-en="Only what you type into the contact form and choose to send us on WhatsApp:">Solamente lo que escribís en el formulario de contacto y decidís mandarnos por WhatsApp:</p>
+      <p data-en="Only what you send us on WhatsApp and what you tell our voice assistant if you do the diagnosis:">Solamente lo que nos mandás por WhatsApp y lo que le contás a nuestro asistente de voz si hacés el diagnóstico:</p>
       <ul class="stack-sm muted" style="font-size:.95rem">
         <li data-en="· Your name">· Tu nombre</li>
         <li data-en="· Your business and industry">· Tu negocio y rubro</li>
         <li data-en="· The tools you use and what you want to automate">· Las herramientas que usás y lo que querés automatizar</li>
-        <li data-en="· The automations you picked from the catalogue">· Las automatizaciones que elegiste del catálogo</li>
+        <li data-en="· Your WhatsApp number, because that's where we reply">· Tu número de WhatsApp, porque te respondemos por ahí</li>
       </ul>
       <p class="muted" style="font-size:.9rem" data-en="We don't ask for ID numbers, addresses, payment details or any sensitive data, and there are no advertising trackers or third-party analytics.">No te pedimos DNI, domicilio, datos de pago ni ningún dato sensible, y no hay rastreadores publicitarios ni analítica de terceros.</p>
     </div>
@@ -93,14 +93,23 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
       <h3 data-en="What we store in your browser">Qué guardamos en tu navegador</h3>
       <ul class="stack-sm muted" style="font-size:.95rem">
         <li data-en="· Your language (ES/EN) and light/dark theme preference.">· Tu idioma (ES/EN) y tu preferencia de tema claro u oscuro.</li>
-        <li data-en="· The automations you added from the catalogue, so they aren't lost if you reload the page.">· Las automatizaciones que agregaste del catálogo, para que no se pierdan si recargás la página.</li>
       </ul>
-      <p class="muted" style="font-size:.9rem" data-en="None of this leaves your device. You can delete it anytime with the Clear button or by clearing this site's data in your browser.">Nada de eso sale de tu dispositivo. Podés borrarlo cuando quieras con el botón «Vaciar» o limpiando los datos de este sitio en tu navegador.</p>
+      <p class="muted" style="font-size:.9rem" data-en="None of this leaves your device. You can delete it anytime by clearing this site's data in your browser.">Nada de eso sale de tu dispositivo. Podés borrarlo cuando quieras limpiando los datos de este sitio en tu navegador.</p>
+    </div>
+
+    <div class="info-card">
+      <h3 data-en="The diagnosis with our voice assistant">El diagnóstico con el asistente de voz</h3>
+      <ul class="stack-sm muted" style="font-size:.95rem">
+        <li data-en="· You talk with an artificial intelligence, not a person. It's built with ElevenLabs, which processes the audio on its servers.">· Hablás con una inteligencia artificial, no con una persona. Está hecha con ElevenLabs, que procesa el audio en sus servidores.</li>
+        <li data-en="· The conversation is recorded and transcribed. We only use it to prepare your diagnosis and quote.">· La conversación se graba y se transcribe. La usamos solamente para armar tu diagnóstico y tu cotización.</li>
+        <li data-en="· You use the microphone only while the conversation is open, and you can end it whenever you want.">· El micrófono se usa solo mientras la conversación está abierta, y podés cortarla cuando quieras.</li>
+        <li data-en="· If you ask us, we delete the recording and the transcript.">· Si nos lo pedís, borramos la grabación y la transcripción.</li>
+      </ul>
     </div>
 
     <div class="info-card">
       <h3 data-en="What we use it for">Para qué los usamos</h3>
-      <p data-en="To answer your enquiry, prepare your quote and follow up on that conversation. Nothing else. We don't sell, rent or share your data with third parties.">Para responder tu consulta, armar tu presupuesto y seguir esa conversación. Nada más. No vendemos, alquilamos ni compartimos tus datos con terceros.</p>
+      <p data-en="To answer your enquiry, prepare your diagnosis and quote, and follow up on that conversation. Nothing else. We don't sell, rent or share your data with third parties.">Para responder tu consulta, armar tu diagnóstico y tu cotización, y seguir esa conversación. Nada más. No vendemos, alquilamos ni compartimos tus datos con terceros.</p>
       <p class="muted" style="font-size:.9rem" data-en="The form is sent through WhatsApp, so the message travels through WhatsApp's own service and is subject to its terms.">El formulario se envía por WhatsApp, así que el mensaje pasa por el servicio de WhatsApp y queda sujeto a sus condiciones.</p>
     </div>
 
@@ -120,7 +129,7 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
 
     <div class="info-card">
       <h3 data-en="How to ask for deletion">Cómo pedir la baja</h3>
-      <p data-en="Write to us and ask for it. You can request access to your data, have it corrected, or have it deleted entirely. We do it within 10 business days and we don't ask you why.">Escribinos y pedilo. Podés pedir acceso a tus datos, que los corrijamos o que los borremos por completo. Lo hacemos dentro de los 10 días hábiles y no te preguntamos por qué.</p>
+      <p data-en="Write to us and ask for it. You can request access to your data (voice recordings included), have it corrected, or have it deleted entirely. We do it within 10 business days and we don't ask you why.">Escribinos y pedilo. Podés pedir acceso a tus datos (las grabaciones de voz incluidas), que los corrijamos o que los borremos por completo. Lo hacemos dentro de los 10 días hábiles y no te preguntamos por qué.</p>
       <p class="muted" style="font-size:.95rem"><a href="https://wa.me/5493764125621">WhatsApp +54 9 376 412-5621</a></p>
     </div>
 
@@ -148,8 +157,8 @@ if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}}
       <div>
         <h4 data-en="Site">Sitio</h4>
         <ul>
-          <li><a href="/#catalogo" data-en="Catalogue">Catálogo</a></li>
-          <li><a href="/#sistemas" data-en="Systems">Sistemas</a></li>
+          <li><a href="/#que-hacemos" data-en="What we do">Qué hacemos</a></li>
+          <li><a href="/#diagnostico" data-en="Free diagnosis">Diagnóstico gratis</a></li>
           <li><a href="/#herramientas" data-en="Tools">Herramientas</a></li>
             <li><a href="/#contacto" data-en="Contact">Contacto</a></li>
         </ul>

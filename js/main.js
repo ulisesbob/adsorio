@@ -1,7 +1,7 @@
 /* ============================================================
    Adsorio — JS del sitio, sin dependencias.
    Módulos: idioma · tema · nav · reveal · profundidad 3D · varios
-   El catálogo de automatizaciones vive aparte, en js/catalogo.js.
+   El formulario a WhatsApp vive aparte, en js/contacto.js.
    ============================================================ */
 (function () {
   'use strict';
@@ -45,7 +45,7 @@
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
-    // El catálogo se dibuja desde js/catalogo.js: se entera del cambio por acá.
+    // Aviso para quien dibuje textos desde JS.
     document.dispatchEvent(new CustomEvent('adsorio:lang', { detail: lang }));
   }
 
