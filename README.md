@@ -15,6 +15,7 @@ Vercel sirve cada archivo sin el `.html` (`/servicios`, `/contacto`…).
 - `preguntas.html` — preguntas frecuentes.
 - `contacto.html` — formulario que arma el mensaje y abre WhatsApp.
 - `privacy.html` — política de privacidad.
+- `entrevista.html` — entrevista por voz con IA (`/entrevista`). No está en el menú ni en Google: se entra con el link. Siempre en oscuro, sin header ni footer del sitio.
 
 El header y el footer están repetidos en cada página: si cambia un link del
 menú, hay que cambiarlo en todas.
@@ -24,6 +25,9 @@ menú, hay que cambiarlo en todas.
 - `css/style.css` — la hoja de estilos del sitio anterior; lo nuevo está en las secciones 12 y 13.
 - `js/main.js` — idioma, tema, menú y animaciones.
 - `js/ejemplos.js` — los ejemplos interactivos (Inicio y Ejemplos). Son simulaciones en el navegador: no usan IA ni gastan operaciones de Make o n8n. Los textos (ES/EN) están arriba, en `T`.
+- `js/entrevista.src.js` — la página de entrevista: acá se edita. Arriba está `ENTREVISTAS`, con una entrada por cliente (agente, empresa, puesto, minutos); el link de cada uno es `/entrevista?e=<clave>`.
+- `js/entrevista.js` — lo que carga la página. Se genera desde el anterior, no se edita a mano:
+  `npm i @elevenlabs/client@1.39.1 esbuild && npx esbuild js/entrevista.src.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=js/entrevista.js` (correrlo en una carpeta aparte para no subir `node_modules`).
 - `js/contacto.js` — el formulario de contacto. No guarda ni envía nada: abre WhatsApp con el mensaje armado.
 - `vercel.json` — URLs limpias y redirecciones de las páginas viejas (/work, /services, /pricing, /contact…).
 

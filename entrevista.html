@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entrevista — Adsorio</title>
+<meta name="description" content="Entrevista inicial por voz, con inteligencia artificial.">
+<!-- Es una herramienta, no una página del sitio: que Google no la liste. -->
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Entrevista por voz">
+<meta property="og:description" content="Entrevista inicial por voz. Dura unos minutos y la hacés desde el celular.">
+<meta property="og:image" content="https://www.adsorio.com/assets/img/og-banner.jpg">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Esta página va siempre en oscuro (logo blanco sobre negro) y no carga
+     main.js: no tiene menú, idioma ni cambio de tema. Sus estilos están acá
+     para no tocar la hoja del sitio. -->
+<style>
+html,body{height:100%}
+[hidden]{display:none!important}
+body.iv-body{display:flex;flex-direction:column;min-height:100dvh;background:var(--bg);color:var(--text)}
+.iv-top{padding:1.25rem 1.5rem;padding-top:max(1.25rem,env(safe-area-inset-top));display:flex;justify-content:center}
+.iv-top .logo{font-size:1.15rem;cursor:default}
+.iv-main{flex:1;display:flex;align-items:center;justify-content:center;padding:1rem 1.5rem 2rem}
+.iv{width:100%;max-width:440px;text-align:center}
+.iv-eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.iv-tag{display:inline-block;margin-left:.5rem;padding:.16rem .55rem;border:1px solid var(--line-strong);border-radius:999px;
+  font-size:.66rem;letter-spacing:.1em;color:var(--muted)}
+.iv h1{font-family:var(--font-display);font-weight:500;font-size:clamp(1.55rem,6.2vw,2rem);line-height:1.18;
+  letter-spacing:-.01em;margin:.8rem 0 .55rem;text-wrap:balance}
+.iv-meta{color:var(--muted);font-size:.95rem;margin:0}
+.iv-meta b{color:var(--text);font-weight:500}
+
+/* --- la esfera: late sola en reposo y sigue la voz durante la llamada --- */
+.iv-orb{--lvl:0;position:relative;width:168px;height:168px;margin:2.4rem auto 2rem}
+.iv-orb i{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line-strong);
+  transform:scale(calc(1 + var(--lvl)*var(--k)));opacity:calc(.5 - var(--lvl)*.2);transition:transform .12s linear}
+.iv-orb i:nth-child(1){--k:.34}
+.iv-orb i:nth-child(2){--k:.62;opacity:calc(.26 - var(--lvl)*.08)}
+.iv-orb b{position:absolute;inset:26px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#ffffff 0%,#d9d9de 34%,#77777f 72%,#2b2b30 100%);
+  box-shadow:0 0 calc(34px + var(--lvl)*70px) rgba(255,255,255,calc(.14 + var(--lvl)*.3));
+  transform:scale(calc(1 + var(--lvl)*.1));transition:transform .12s linear}
+[data-state="idle"] .iv-orb b,[data-state="connecting"] .iv-orb b{animation:iv-late 3.6s ease-in-out infinite}
+[data-state="connecting"] .iv-orb b{animation-duration:1.2s}
+[data-state="done"] .iv-orb,[data-state="error"] .iv-orb,[data-state="invalid"] .iv-orb{display:none}
+@keyframes iv-late{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media (prefers-reduced-motion:reduce){.iv-orb b{animation:none!important}.iv-orb i,.iv-orb b{transition:none}}
+
+/* --- qué se ve en cada estado --- */
+.iv [data-show]{display:none}
+.iv[data-state="idle"] [data-show~="idle"],
+.iv[data-state="connecting"] [data-show~="connecting"],
+.iv[data-state="live"] [data-show~="live"],
+.iv[data-state="done"] [data-show~="done"],
+.iv[data-state="error"] [data-show~="error"],
+.iv[data-state="invalid"] [data-show~="invalid"]{display:block}
+.iv[data-state="done"] .iv-head,.iv[data-state="error"] .iv-head,.iv[data-state="invalid"] .iv-head{display:none}
+
+.iv .btn{width:100%;justify-content:center}
+.iv-tips{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.55rem;text-align:left;color:var(--muted);font-size:.9rem}
+.iv-tips li{display:flex;gap:.7rem;align-items:flex-start}
+.iv-tips li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--dim);margin-top:.55em}
+.iv-legal{margin:1.5rem 0 0;color:var(--dim);font-size:.76rem;line-height:1.5}
+.iv-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.iv-status{font-family:var(--font-display);font-size:1.15rem;margin:0}
+.iv-reloj{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.95rem;margin:.35rem 0 1.8rem}
+.iv-cortar{background:none;border:1px solid var(--line-strong);color:var(--text);border-radius:999px;padding:.8rem 1.4rem;
+  font:500 .95rem var(--font-body);width:100%;cursor:pointer}
+.iv-cortar:hover{background:var(--hover-bg)}
+.iv-confirmar p{margin:0 0 .8rem;color:var(--muted);font-size:.95rem}
+.iv-confirmar div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.iv-fin h1{margin-top:0}
+.iv-fin p{color:var(--muted);margin:0 0 1.6rem;line-height:1.6}
+.iv-check{width:58px;height:58px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;margin:0 auto 1.5rem}
+.iv-check svg{width:24px;height:24px;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iv-foot{padding:1rem 1.5rem;padding-bottom:max(1rem,env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:.76rem}
+.iv-foot a{color:var(--muted)}
+</style>
+</head>
+<body class="iv-body">
+
+<header class="iv-top">
+  <span class="logo"><img class="mark" src="assets/img/logo-mark-dark.png" alt="" width="512" height="462">Adsorio</span>
+</header>
+
+<main class="iv-main">
+  <div class="iv" id="iv" data-state="idle">
+
+    <div class="iv-head">
+      <p class="iv-eyebrow">Entrevista inicial<span class="iv-tag" id="iv-ejemplo" hidden>Empresa de ejemplo</span></p>
+      <h1 id="iv-puesto">Entrevista</h1>
+      <p class="iv-meta"><b id="iv-empresa"></b> · por voz · unos <span id="iv-min">8</span> minutos</p>
+    </div>
+
+    <div class="iv-orb" id="iv-orb" aria-hidden="true"><i></i><i></i><b></b></div>
+
+    <!-- Antes de empezar -->
+    <div data-show="idle">
+      <button class="btn btn--primary" type="button" id="iv-empezar">Empezar entrevista</button>
+      <ul class="iv-tips">
+        <li>Buscá un lugar tranquilo, sin ruido.</li>
+        <li>Permití el micrófono cuando el navegador te lo pida.</li>
+        <li>Hablá natural, como en una llamada. Si te equivocás, seguí.</li>
+      </ul>
+      <p class="iv-legal">Al empezar aceptás que la entrevista se grabe y se analice con inteligencia artificial para evaluar tu postulación.</p>
+    </div>
+
+    <!-- Conectando y en llamada -->
+    <div data-show="connecting live">
+      <p class="iv-status" id="iv-status" role="status" aria-live="polite">Conectando…</p>
+      <p class="iv-reloj" data-show="live" id="iv-reloj">00:00</p>
+    </div>
+    <div data-show="live">
+      <button class="iv-cortar" type="button" id="iv-cortar">Terminar entrevista</button>
+      <div class="iv-confirmar" id="iv-confirmar" hidden>
+        <p>¿Terminar la entrevista ahora?</p>
+        <div>
+          <button class="iv-cortar" type="button" id="iv-seguir">Seguir</button>
+          <button class="btn btn--primary" type="button" id="iv-si-cortar">Sí, terminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terminó -->
+    <div class="iv-fin" data-show="done">
+      <div class="iv-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1>¡Listo! Recibimos tu entrevista</h1>
+      <p>El equipo la va a revisar y se va a comunicar con vos. Ya podés cerrar esta página.</p>
+    </div>
+
+    <!-- Algo falló -->
+    <div class="iv-fin" data-show="error">
+      <h1 id="iv-error-titulo">No pudimos conectar</h1>
+      <p id="iv-error-texto"></p>
+      <button class="btn btn--primary" type="button" id="iv-reintentar">Volver a intentar</button>
+    </div>
+
+    <!-- Link mal copiado -->
+    <div class="iv-fin" data-show="invalid">
+      <h1>Este link no es válido</h1>
+      <p>Revisá que esté copiado completo o pedile uno nuevo a quien te lo envió.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="iv-foot">Entrevistas con IA por <a href="/" target="_blank" rel="noopener">Adsorio</a></footer>
+
+<script src="js/entrevista.js"></script>
+</body>
+</html>
