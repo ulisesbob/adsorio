@@ -15,7 +15,7 @@
       online: 'en línea',
       co: 'Distribuidora Norte',
       // 1. La entrevista
-      coSub: 'Entrevista con IA',
+      coSub: 'Entrevista por voz',
       hello: '¡Hola Lucía! 👋 Soy la asistente virtual de Distribuidora Norte, una IA. Te voy a hacer 3 preguntas cortas para el puesto de vendedora.',
       // [pregunta, [[respuesta, puntos], ...]]
       qs: [
@@ -30,7 +30,7 @@
       cols: ['Postulante', 'Zona', 'Puntaje', 'Estado'],
       interviewing: 'Entrevistando', done: 'Lista', best: 'Destacado',
       zones: ['Centro', 'Norte', 'Sur', 'Oeste'],
-      invite: '📨 Entrevista enviada a {name}',
+      invite: '📨 Link de la entrevista enviado a {name}',
       finished: '🎙️ {name} terminó la entrevista: {s}/10',
       top: '⭐ {name} entra en tus destacados',
       full: '✅ Búsqueda completa: tenés la lista ordenada',
@@ -46,7 +46,7 @@
       applicant: 'Diego Ramírez', applied: 'Postulante · Vendedor/a',
       questions: 'preguntas respondidas',
       due: 'Pendiente', late: 'Sin hacer hace 2 días', doneBadge: 'Completa ✓',
-      steps: ['Invitación enviada por WhatsApp', 'Recordatorio a los 2 días', 'Entrevista completa', 'Resumen enviado a tu planilla'],
+      steps: ['Link de la entrevista enviado por WhatsApp', 'Recordatorio a los 2 días', 'Entrevista completa', 'Resumen enviado a tu planilla'],
       notNeeded: 'no hizo falta',
       days: '📅 Pasan 2 días', takes: '🎙️ Diego hace la entrevista'
     },
@@ -55,7 +55,7 @@
       hint: 'Tap an option',
       online: 'online',
       co: 'Distribuidora Norte',
-      coSub: 'AI interview',
+      coSub: 'Voice interview',
       hello: 'Hi Lucía! 👋 I’m Distribuidora Norte’s virtual assistant, an AI. I’ll ask you 3 short questions for the sales assistant role.',
       qs: [
         ['Do you have sales experience?', [['Yes, 2 years in a store', 4], ['A little, in customer service', 3], ['No, it would be my first job', 1]]],
@@ -68,7 +68,7 @@
       cols: ['Applicant', 'Area', 'Score', 'Status'],
       interviewing: 'Interviewing', done: 'Ready', best: 'Top pick',
       zones: ['Downtown', 'North', 'South', 'West'],
-      invite: '📨 Interview sent to {name}',
+      invite: '📨 Interview link sent to {name}',
       finished: '🎙️ {name} finished the interview: {s}/10',
       top: '⭐ {name} joins your top picks',
       full: '✅ Opening complete: your list is ranked',
@@ -82,7 +82,7 @@
       applicant: 'Diego Ramírez', applied: 'Applicant · Sales assistant',
       questions: 'questions answered',
       due: 'Pending', late: 'Not taken for 2 days', doneBadge: 'Complete ✓',
-      steps: ['Invitation sent on WhatsApp', 'Reminder after 2 days', 'Interview complete', 'Summary sent to your sheet'],
+      steps: ['Interview link sent on WhatsApp', 'Reminder after 2 days', 'Interview complete', 'Summary sent to your sheet'],
       notNeeded: 'not needed',
       days: '📅 2 days go by', takes: '🎙️ Diego takes the interview'
     }
