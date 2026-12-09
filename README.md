@@ -1,6 +1,6 @@
 # Adsorio — sitio web
 
-Sitio estático de Adsorio: automatizaciones con Make y n8n.
+Sitio estático de Adsorio: entrevistas con IA a los postulantes de las empresas.
 Mantiene el estilo del sitio anterior (logo, blanco y negro, Jost + Inter,
 modo claro/oscuro y ES/EN).
 
@@ -8,10 +8,10 @@ modo claro/oscuro y ES/EN).
 
 Vercel sirve cada archivo sin el `.html` (`/servicios`, `/contacto`…).
 
-- `index.html` — Inicio: el flujo del hero, las 5 áreas, 2 ejemplos para probar, los pasos y el cierre.
-- `servicios.html` — las 5 áreas, cada una con ejemplos de automatizaciones y herramientas.
+- `index.html` — Inicio: el flujo del hero, el servicio en 4 tarjetas, 2 ejemplos para probar, los pasos y el cierre.
+- `servicios.html` — el servicio: la entrevista, la evaluación, el resumen y la decisión, y qué hace la IA y qué hace la empresa.
 - `ejemplos.html` — los 4 ejemplos interactivos.
-- `como-trabajamos.html` — los 4 pasos, qué incluye cada proyecto y Make o n8n.
+- `como-trabajamos.html` — los 4 pasos, qué incluye cada proyecto y qué gana la empresa y el postulante.
 - `preguntas.html` — preguntas frecuentes.
 - `contacto.html` — formulario que arma el mensaje y abre WhatsApp.
 - `privacy.html` — política de privacidad.
@@ -21,10 +21,11 @@ menú, hay que cambiarlo en todas.
 
 ## Archivos
 
-- `css/style.css` — la hoja de estilos del sitio anterior; lo nuevo está en las secciones 12 y 13.
+- `css/style.css` — la hoja de estilos del sitio anterior; lo nuevo está al final (desde la sección 12).
 - `js/main.js` — idioma, tema, menú y animaciones.
-- `js/ejemplos.js` — los ejemplos interactivos (Inicio y Ejemplos). Son simulaciones en el navegador: no usan IA ni gastan operaciones de Make o n8n. Los textos (ES/EN) están arriba, en `T`.
+- `js/ejemplos.js` — los ejemplos interactivos (Inicio y Ejemplos): la entrevista, la planilla de postulantes, la entrevista final y el recordatorio. Son simulaciones en el navegador: no usan IA ni gastan créditos de nada. Los textos (ES/EN) están arriba, en `T`.
 - `js/contacto.js` — el formulario de contacto. No guarda ni envía nada: abre WhatsApp con el mensaje armado.
+- `assets/img/og-banner.jpg` — la imagen que aparece al compartir el link.
 - `vercel.json` — URLs limpias y redirecciones de las páginas viejas (/work, /services, /pricing, /contact…).
 
 ## Lo que se edita seguido
