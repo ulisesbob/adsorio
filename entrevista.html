@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Entrevista — Adsorio</title>
-<meta name="description" content="Entrevista inicial por voz, com inteligência artificial.">
+<meta name="description" content="Entrevista inicial por voz, con inteligencia artificial.">
 <!-- Es una herramienta, no una página del sitio: que Google no la liste. -->
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Entrevista por voz">
-<meta property="og:description" content="Entrevista inicial por voz. Leva poucos minutos e você faz pelo celular.">
+<meta property="og:description" content="Entrevista inicial por voz. Dura unos minutos y la hacés desde el celular.">
 <meta property="og:image" content="https://www.adsorio.com/assets/img/og-banner.jpg">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -94,22 +94,22 @@ body.iv-body{display:flex;flex-direction:column;min-height:100dvh;background:var
   <div class="iv" id="iv" data-state="idle">
 
     <div class="iv-head">
-      <p class="iv-eyebrow">Entrevista inicial<span class="iv-tag" id="iv-ejemplo" hidden>Empresa de exemplo</span></p>
+      <p class="iv-eyebrow">Entrevista inicial<span class="iv-tag" id="iv-ejemplo" hidden>Empresa de ejemplo</span></p>
       <h1 id="iv-puesto">Entrevista</h1>
-      <p class="iv-meta"><b id="iv-empresa"></b> · por voz · cerca de <span id="iv-min">8</span> minutos</p>
+      <p class="iv-meta"><b id="iv-empresa"></b> · por voz · unos <span id="iv-min">8</span> minutos</p>
     </div>
 
     <div class="iv-orb" id="iv-orb" aria-hidden="true"><i></i><i></i><b></b></div>
 
     <!-- Antes de empezar -->
     <div data-show="idle">
-      <button class="btn btn--primary" type="button" id="iv-empezar">Começar entrevista</button>
+      <button class="btn btn--primary" type="button" id="iv-empezar">Empezar entrevista</button>
       <ul class="iv-tips">
-        <li>Procure um lugar tranquilo, sem barulho.</li>
-        <li>Permita o microfone quando o navegador pedir.</li>
-        <li>Fale naturalmente, como em uma ligação. Se errar, continue.</li>
+        <li>Buscá un lugar tranquilo, sin ruido.</li>
+        <li>Permití el micrófono cuando el navegador te lo pida.</li>
+        <li>Hablá natural, como en una llamada. Si te equivocás, seguí.</li>
       </ul>
-      <p class="iv-legal">Ao começar, você aceita que a entrevista seja gravada e analisada com inteligência artificial para avaliar a sua candidatura.</p>
+      <p class="iv-legal">Al empezar aceptás que la entrevista se grabe y se analice con inteligencia artificial para evaluar tu postulación.</p>
     </div>
 
     <!-- Conectando y en llamada -->
@@ -118,12 +118,12 @@ body.iv-body{display:flex;flex-direction:column;min-height:100dvh;background:var
       <p class="iv-reloj" data-show="live" id="iv-reloj">00:00</p>
     </div>
     <div data-show="live">
-      <button class="iv-cortar" type="button" id="iv-cortar">Encerrar entrevista</button>
+      <button class="iv-cortar" type="button" id="iv-cortar">Terminar entrevista</button>
       <div class="iv-confirmar" id="iv-confirmar" hidden>
-        <p>Encerrar a entrevista agora?</p>
+        <p>¿Terminar la entrevista ahora?</p>
         <div>
-          <button class="iv-cortar" type="button" id="iv-seguir">Continuar</button>
-          <button class="btn btn--primary" type="button" id="iv-si-cortar">Sim, encerrar</button>
+          <button class="iv-cortar" type="button" id="iv-seguir">Seguir</button>
+          <button class="btn btn--primary" type="button" id="iv-si-cortar">Sí, terminar</button>
         </div>
       </div>
     </div>
@@ -131,27 +131,27 @@ body.iv-body{display:flex;flex-direction:column;min-height:100dvh;background:var
     <!-- Terminó -->
     <div class="iv-fin" data-show="done">
       <div class="iv-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h1>Pronto! Recebemos a sua entrevista</h1>
-      <p>A equipe vai analisar e entrar em contato com você. Já pode fechar esta página.</p>
+      <h1>¡Listo! Recibimos tu entrevista</h1>
+      <p>El equipo la va a revisar y se va a comunicar con vos. Ya podés cerrar esta página.</p>
     </div>
 
     <!-- Algo falló -->
     <div class="iv-fin" data-show="error">
-      <h1 id="iv-error-titulo">Não conseguimos conectar</h1>
+      <h1 id="iv-error-titulo">No pudimos conectar</h1>
       <p id="iv-error-texto"></p>
-      <button class="btn btn--primary" type="button" id="iv-reintentar">Tentar de novo</button>
+      <button class="btn btn--primary" type="button" id="iv-reintentar">Volver a intentar</button>
     </div>
 
     <!-- Link mal copiado -->
     <div class="iv-fin" data-show="invalid">
-      <h1>Este link não é válido</h1>
-      <p>Confira se ele foi copiado inteiro ou peça um novo para quem enviou.</p>
+      <h1>Este link no es válido</h1>
+      <p>Revisá que esté copiado completo o pedile uno nuevo a quien te lo envió.</p>
     </div>
 
   </div>
 </main>
 
-<footer class="iv-foot">Entrevistas com IA por <a href="/" target="_blank" rel="noopener">Adsorio</a></footer>
+<footer class="iv-foot">Entrevistas con IA por <a href="/" target="_blank" rel="noopener">Adsorio</a></footer>
 
 <script src="js/entrevista.js"></script>
 </body>

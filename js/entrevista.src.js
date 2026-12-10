@@ -11,7 +11,7 @@ const ENTREVISTAS = {
   demo: {
     agente: 'agent_6501m983pwhcetdvspy2fyxcnjz8',
     empresa: 'Distribuidora Andina',
-    puesto: 'Assistente administrativo e de atendimento ao cliente',
+    puesto: 'Asistente administrativo y de atención al cliente',
     entrevistador: 'Daniel',
     minutos: 8,
     ejemplo: true, // muestra el cartel "empresa de ejemplo"
@@ -85,12 +85,12 @@ function fallo(tipo) {
   limpiar();
   conv = null;
   const textos = {
-    navegador: ['Abra este link no Safari ou no Chrome',
-      'Este navegador não permite usar o microfone. Copie o link e abra no Safari (iPhone) ou no Chrome (Android ou computador).'],
-    microfono: ['Precisamos do seu microfone',
-      'A entrevista é por voz. Permita o microfone quando o navegador pedir e tente de novo. Se você já bloqueou, ative nas configurações do site no seu navegador.'],
-    conexion: ['Não conseguimos conectar',
-      'Confira sua conexão com a internet e tente de novo. Se caiu no meio da entrevista, você pode começar de novo.'],
+    navegador: ['Abrí este link en Safari o Chrome',
+      'Este navegador no deja usar el micrófono. Copiá el link y abrilo en Safari (iPhone) o Chrome (Android o computadora).'],
+    microfono: ['Necesitamos tu micrófono',
+      'La entrevista es por voz. Permití el micrófono cuando el navegador te lo pida y volvé a intentar. Si ya lo bloqueaste, activalo desde los ajustes del sitio en tu navegador.'],
+    conexion: ['No pudimos conectar',
+      'Revisá tu conexión a internet y volvé a intentar. Si se cortó a mitad de la entrevista, podés empezarla de nuevo.'],
   };
   const t = textos[tipo] || textos.conexion;
   $('iv-error-titulo').textContent = t[0];
@@ -118,7 +118,7 @@ async function empezar() {
   cortoElUsuario = false;
   inicio = 0;
   estado('connecting');
-  aviso('Pedindo permissão do microfone…');
+  aviso('Pidiendo permiso del micrófono…');
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { fallo('navegador'); return; }
   try {
@@ -137,11 +137,11 @@ async function empezar() {
         reloj = setInterval(tictac, 1000);
         pantallaDespierta(true);
         estado('live');
-        aviso(cfg.entrevistador + ' está falando');
+        aviso(cfg.entrevistador + ' está hablando');
       },
       onModeChange: ({ mode }) => {
         modo = mode;
-        aviso(mode === 'speaking' ? cfg.entrevistador + ' está falando' : 'Estou ouvindo');
+        aviso(mode === 'speaking' ? cfg.entrevistador + ' está hablando' : 'Te escucho');
       },
       onDisconnect: (detalle) => terminada(detalle),
       onError: (mensaje) => { console.error('[entrevista]', mensaje); },
@@ -156,7 +156,7 @@ async function empezar() {
 
 async function cortar() {
   cortoElUsuario = true;
-  aviso('Encerrando…');
+  aviso('Terminando…');
   try { if (conv) await conv.endSession(); } catch (e) { /* ya estaba cerrada */ }
   terminada({ reason: 'user' });
 }
